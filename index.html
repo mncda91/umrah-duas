@@ -41,8 +41,8 @@
 @font-face{font-family:BN-baloo;src:url(fonts/baloo-da-2-bengali-600-normal.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:BN-tiro;src:url(fonts/tiro-bangla-bengali-400-normal.woff2);font-weight:400;font-display:swap}
 
-:root{--bnf:BN-noto;--green:#1d5a45;--green2:#2b7a5f;--gold:#a07a22;--ink:#1d1d1b;--muted:#6b675e;--bg:#fbf8f0;--card:#fff;--tint:#f5f1e6;--rule:#e3dbc6;--fs:1}
-body.dark{--green:#7cc4a6;--green2:#5fae8f;--gold:#d4ad55;--ink:#ece8de;--muted:#a49f92;--bg:#121512;--card:#1b1f1b;--tint:#232822;--rule:#333a32}
+:root{--bnf:BN-noto;--btrbg:#eaf3ee;--btrc:#17473a;--green:#1d5a45;--green2:#2b7a5f;--gold:#a07a22;--ink:#1d1d1b;--muted:#6b675e;--bg:#fbf8f0;--card:#fff;--tint:#f5f1e6;--rule:#e3dbc6;--fs:1}
+body.dark{--btrbg:#1c2f27;--btrc:#bfe3d2;--green:#7cc4a6;--green2:#5fae8f;--gold:#d4ad55;--ink:#ece8de;--muted:#a49f92;--bg:#121512;--card:#1b1f1b;--tint:#232822;--rule:#333a32}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{font-size:calc(16px * var(--fs))}
 body{font-family:Serif,var(--bnf),Amiri,serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
@@ -92,7 +92,7 @@ main{max-width:40rem;margin:0 auto;padding:.9rem .9rem 6rem}
 .dua .w{font-style:italic;color:var(--muted);font-size:.86rem;margin-top:.3rem}
 .dua .a{background:var(--tint);border-right:3px solid var(--gold);border-radius:.6rem;padding:.5rem .8rem .7rem;margin:.7rem 0;font-size:1.75rem;line-height:1.95}
 .dua .tr{font-style:italic;font-size:.92rem;color:var(--muted);margin-bottom:.5rem}
-.dua .btr{font-family:var(--bnf);font-size:.98rem;margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px dotted var(--rule)}
+.dua .btr{font-family:var(--bnf);font-size:.98rem;margin-bottom:.6rem;padding:.45rem .7rem;background:var(--btrbg);border-left:3px solid var(--green);border-radius:.5rem;color:var(--btrc);font-weight:500}
 .dua .btr b{color:var(--gold)}
 .dua .en{font-size:.95rem;margin-bottom:.45rem}
 .dua .bnm{font-family:var(--bnf);font-size:.98rem;line-height:1.65}
@@ -178,7 +178,8 @@ body.dark .snav button{color:#121512}
 
 /* walking mode */
 body.walk .dua .tr, body.walk .dua .en{display:none}
-body.walk .dua .btr, body.walk .dua .bnm{font-size:1.25rem;font-weight:500;line-height:1.7;color:var(--ink)}
+body.walk .dua .btr, body.walk .dua .bnm{font-size:1.25rem;font-weight:500;line-height:1.7}
+body.walk .dua .bnm{color:var(--ink)}
 body.walk .dua .btr b{font-weight:600}
 body.walk .dua .a{font-size:2.1rem}
 body.walk .single .dua .a{font-size:2.3rem}
