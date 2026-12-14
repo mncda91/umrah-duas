@@ -1,4 +1,4 @@
-const CACHE = 'umrah-duas-e870b54e';
+const CACHE = 'umrah-duas-5175f691';
 const TILES = 'umrah-tiles-v1';
 const MAX_TILES = 2500;
 const FILES = ["./", "index.html", "manifest.json", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-arabic-700-normal.woff2", "fonts/noto-sans-bengali-bengali-400-normal.woff2", "fonts/noto-sans-bengali-bengali-600-normal.woff2", "fonts/noto-serif-latin-400-italic.woff2", "fonts/noto-serif-latin-400-normal.woff2", "fonts/noto-serif-latin-700-normal.woff2", "fonts/noto-serif-latin-ext-400-italic.woff2", "fonts/noto-serif-latin-ext-400-normal.woff2", "fonts/noto-serif-latin-ext-700-normal.woff2", "lib/leaflet.js", "lib/leaflet.css"];
