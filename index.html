@@ -656,7 +656,14 @@ function render(){
 }
 window.addEventListener('hashchange', () => { closeSheet(); render(); if (!location.hash.startsWith('#/p/')) window.scrollTo(0,0); });
 applySettings(); render();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  var hadSW = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){ if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(function(r){
+    r.update().catch(function(){});
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') r.update().catch(function(){}); });
+  }).catch(function(){});
+}
 </script>
 </body>
 </html>
