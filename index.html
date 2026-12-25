@@ -204,7 +204,8 @@ body.dark .snav button{color:#121512}
 
 
 /* walking mode */
-body.walk .dua .tr, body.walk .dua .en{display:none}
+body.walk .dua .en{display:none}
+body.walk .dua .tr{font-size:1.15rem;font-style:normal;font-weight:500;color:var(--ink);line-height:1.6}
 body.walk .dua .btr, body.walk .dua .bnm{font-size:1.25rem;font-weight:500;line-height:1.7}
 body.walk .dua .bnm{color:var(--ink)}
 body.walk .dua .btr b{font-weight:600}
@@ -461,7 +462,7 @@ function howto(){
   <li>Rulings are short and follow the Hanafi school. For anything unusual, ask a qualified scholar or your group guide.</li></ul></div>
   <div class="note"><h3>Using the app</h3><ul>
   <li>Tap the sliders icon (top right) to choose which languages to show, change the text size, pick a Bangla font, or turn on night mode.</li>
-  <li><b>Walking mode</b> (in the same menu) makes the Bangla bigger and bolder and hides the English lines, so it's easier to read during Tawaf and Sa'i.</li>
+  <li><b>Walking mode</b> (in the same menu) makes the Bangla and the transliteration bigger and bolder and hides the English meaning, so it's easier to read during Tawaf and Sa'i.</li>
   <li><b>Umrah step by step</b> (the big button on the home screen) takes you from the miqat to the haircut, one place at a time, showing only the dua for that spot. Tap Next as you move.</li>
   <li>The Tawaf counter shows the dua for the Black Stone line, the Yemeni Corner, and the Hajj-book dua for the round you're on. The Sa'i counter shows the dua for Ṣafā/Marwah and the green lights.</li>
   <li>The Tawaf and Sa'i counters keep the screen on, vibrate on each tap, and remember the count even if you close the app.</li>
@@ -827,7 +828,7 @@ function clearPins(b, c){
 function sheetHTML(){
   return `<h3>Display · প্রদর্শন</h3>
   ${LAYERS.map(([k,en,bn]) => `<div class="tg" onclick="toggle('${k}')"><span>${en}<small>${bn}</small></span><span class="sw ${S[k]?'on':''}"></span></div>`).join('')}
-  <div class="tg" onclick="toggle('walk')"><span>🚶 Walking mode<small>হাঁটার সময় পড়ার মোড: বড় ও মোটা বাংলা, ইংরেজি লুকানো</small></span><span class="sw ${S.walk?'on':''}"></span></div>
+  <div class="tg" onclick="toggle('walk')"><span>🚶 Walking mode<small>হাঁটার সময় পড়ার মোড: বড় বাংলা ও উচ্চারণ, ইংরেজি অর্থ লুকানো</small></span><span class="sw ${S.walk?'on':''}"></span></div>
   <div class="tg" onclick="toggle('dark')"><span>Night mode<small>রাতের মোড</small></span><span class="sw ${S.dark?'on':''}"></span></div>
   <div style="padding-top:.7rem;font-size:.95rem">Arabic font<small class="bnf" style="display:block;color:var(--muted);font-size:.8rem">আরবি ফন্ট</small></div>
   <div class="fpick">${ARFONTS.map(([k,n,d,z]) => `<button class="${S.arf===k?'on':''}" onclick="setArf('${k}')"><b style="font-family:${k};font-size:${1.35*z}rem;direction:rtl;font-weight:400">رَبَّنَا آتِنَا</b><small>${n} · ${d}</small></button>`).join('')}</div>
