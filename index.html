@@ -500,7 +500,7 @@ function qIndex(tab){
   ${last ? `<button class="cbtn" onclick="go('#/q/${last.s}/${last.a}')">▶ Continue reading: ${last.n || ('Sūrah ' + last.s)} ${last.s}:${last.a}</button>` : ''}
   <div class="qtabs"><button class="${tab==='surah'?'on':''}" onclick="swap('#/q')">Sūrah</button><button class="${tab==='juz'?'on':''}" onclick="swap('#/q/juz')">Juz · পারা</button></div>
   <div id="qbody">${qLoading()}</div>
-  <p style="font-size:.75rem;color:var(--muted);margin-top:1rem">Arabic: Uthmani text (Noble Qur'an Encyclopedia). English: Saheeh International. Bangla: Muhiuddin Khan. Transliteration: Tanzil.net. Via the quran-json project (CC BY 4.0).</p></main>`;
+  <p style="font-size:.75rem;color:var(--muted);margin-top:1rem">Arabic: Uthmani text (Noble Qur'an Encyclopedia). English: Saheeh International. Bangla: Muhiuddin Khan. Transliteration: Tanzil.net. Via the quran-json project (CC BY 4.0). Bangla pronunciation: al_quran package by Khalid Hassan (MIT License, © 2022); it may contain small mistakes, so always follow the Arabic.</p></main>`;
 }
 function qFilter(q){
   q = q.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
@@ -512,7 +512,7 @@ function qSurah(s, a){
   setTimeout(async () => {
     const el = $('#qbody'); if (!el) return;
     try {
-      const need = ['ar'].concat(S.tr ? ['tr'] : [], S.en ? ['en'] : [], S.bn ? ['bn'] : []);
+      const need = ['ar'].concat(S.tr ? ['tr'] : [], S.btr ? ['btr'] : [], S.en ? ['en'] : [], S.bn ? ['bn'] : []);
       const [A, ...rest] = await Promise.all(need.map(qLoad)); const L = {}; need.slice(1).forEach((k, i) => L[k] = rest[i]);
       const m = A.s[s-1], V = A.v[s-1];
       const bismi = A.v[0][0].replace(/\s*$/, '');
@@ -522,7 +522,7 @@ function qSurah(s, a){
       ${s !== 1 && s !== 9 ? `<div class="bism">${esc(bismi)}</div>` : ''}
       ${V.map((t, i) => `<div class="dua qv" id="v${i+1}" data-a="${i+1}"><span class="vn">${i+1}</span>
         <div class="a ar" lang="ar">${esc(t)} <span style="white-space:nowrap">﴿${arNum(i+1)}﴾</span></div>
-        ${L.tr ? `<div class="tr">${esc(L.tr[s-1][i])}</div>` : ''}${L.en ? `<div class="en">${esc(L.en[s-1][i])}</div>` : ''}${L.bn ? `<div class="bnm">${esc(L.bn[s-1][i])}</div>` : ''}</div>`).join('')}`;
+        ${L.tr ? `<div class="tr">${esc(L.tr[s-1][i])}</div>` : ''}${L.btr ? `<div class="btr"><b>উচ্চারণ:</b> ${esc(L.btr[s-1][i])}</div>` : ''}${L.en ? `<div class="en">${esc(L.en[s-1][i])}</div>` : ''}${L.bn ? `<div class="bnm">${esc(L.bn[s-1][i])}</div>` : ''}</div>`).join('')}`;
       if (a > 1){ const v = document.getElementById('v' + a); if (v){ v.classList.add('last'); v.scrollIntoView({block:'start'}); window.scrollBy(0, -70); } }
       else window.scrollTo(0, 0);
       if (qObs) qObs.disconnect();

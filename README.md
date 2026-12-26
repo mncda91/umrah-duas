@@ -31,3 +31,7 @@ Edit and push to `main`. Vercel redeploys automatically. When you change any fil
 Map tiles: © OpenStreetMap contributors. Walking routes: FOSSGIS routing (routing.openstreetmap.de).
 
 No build step: Vercel framework preset is "Other".
+
+## Qur'ān data credits
+- Arabic (Uthmani), English (Saheeh International), Bangla meaning (Muhiuddin Khan), transliteration (Tanzil.net): via [quran-json](https://github.com/risan/quran-json), CC BY 4.0.
+- Bangla pronunciation (quran/btr.json): from the [al_quran](https://github.com/Khalidhassan3011/al_quran) package, MIT License, Copyright (c) 2022 Khalid Hassan. 26:1 and 26:227 were missing and were written for this app; small spacing fixes applied.
