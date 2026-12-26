@@ -500,7 +500,7 @@ function qIndex(tab){
   ${last ? `<button class="cbtn" onclick="go('#/q/${last.s}/${last.a}')">▶ Continue reading: ${last.n || ('Sūrah ' + last.s)} ${last.s}:${last.a}</button>` : ''}
   <div class="qtabs"><button class="${tab==='surah'?'on':''}" onclick="swap('#/q')">Sūrah</button><button class="${tab==='juz'?'on':''}" onclick="swap('#/q/juz')">Juz · পারা</button></div>
   <div id="qbody">${qLoading()}</div>
-  <p style="font-size:.75rem;color:var(--muted);margin-top:1rem">Arabic: Uthmani text (Noble Qur'an Encyclopedia). English: Saheeh International. Bangla: Muhiuddin Khan. Transliteration: Tanzil.net. Via the quran-json project (CC BY 4.0). Bangla pronunciation: al_quran package by Khalid Hassan (MIT License, © 2022); it may contain small mistakes, so always follow the Arabic.</p></main>`;
+  <p style="font-size:.75rem;color:var(--muted);margin-top:1rem">Arabic: Uthmani text (Noble Qur'an Encyclopedia). English: Saheeh International. Bangla: Muhiuddin Khan. Transliteration: Tanzil.net. Via the quran-json project (CC BY 4.0). Bangla pronunciation: al_quran package by Khalid Hassan (MIT License, © 2022), checked letter by letter against the Arabic and corrected in 558 āyāt for this app. Always follow the Arabic.</p></main>`;
 }
 function qFilter(q){
   q = q.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
